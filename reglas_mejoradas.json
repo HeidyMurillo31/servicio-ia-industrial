@@ -1,0 +1,145 @@
+[
+  {
+    "id": "R1",
+    "condiciones": [
+      "alerta_temperatura"
+    ],
+    "conclusion": "evidencia_termica",
+    "prioridad": 1
+  },
+  {
+    "id": "R2",
+    "condiciones": [
+      "alerta_vibracion"
+    ],
+    "conclusion": "evidencia_mecanica",
+    "prioridad": 1
+  },
+  {
+    "id": "R3",
+    "condiciones": [
+      "evidencia_termica",
+      "evidencia_mecanica"
+    ],
+    "conclusion": "sensores_confirman_riesgo",
+    "prioridad": 2
+  },
+  {
+    "id": "R4",
+    "condiciones": [
+      "evidencia_termica",
+      "no_alerta_vibracion"
+    ],
+    "conclusion": "alerta_aislada",
+    "prioridad": 2
+  },
+  {
+    "id": "R5",
+    "condiciones": [
+      "evidencia_mecanica",
+      "no_alerta_temperatura"
+    ],
+    "conclusion": "alerta_aislada",
+    "prioridad": 2
+  },
+  {
+    "id": "R6",
+    "condiciones": [
+      "cnn_posible_anomalia",
+      "lstm_posible_anomalia"
+    ],
+    "conclusion": "modelos_coinciden_anomalia",
+    "prioridad": 2
+  },
+  {
+    "id": "R7",
+    "condiciones": [
+      "cnn_posible_anomalia",
+      "lstm_normal"
+    ],
+    "conclusion": "discrepancia_modelos",
+    "prioridad": 2
+  },
+  {
+    "id": "R8",
+    "condiciones": [
+      "cnn_normal",
+      "lstm_posible_anomalia"
+    ],
+    "conclusion": "discrepancia_modelos",
+    "prioridad": 2
+  },
+  {
+    "id": "R9",
+    "condiciones": [
+      "sin_dato_temperatura"
+    ],
+    "conclusion": "informacion_incompleta",
+    "prioridad": 2
+  },
+  {
+    "id": "R10",
+    "condiciones": [
+      "sin_dato_vibracion"
+    ],
+    "conclusion": "informacion_incompleta",
+    "prioridad": 2
+  },
+  {
+    "id": "R11",
+    "condiciones": [
+      "sin_dato_cnn"
+    ],
+    "conclusion": "informacion_incompleta",
+    "prioridad": 2
+  },
+  {
+    "id": "R12",
+    "condiciones": [
+      "sin_dato_lstm"
+    ],
+    "conclusion": "informacion_incompleta",
+    "prioridad": 2
+  },
+  {
+    "id": "R13",
+    "condiciones": [
+      "sensores_confirman_riesgo",
+      "modelos_coinciden_anomalia"
+    ],
+    "conclusion": "recomendar_inspeccion_prioritaria",
+    "prioridad": 5
+  },
+  {
+    "id": "R14",
+    "condiciones": [
+      "sensores_confirman_riesgo"
+    ],
+    "conclusion": "recomendar_inspeccion_programada",
+    "prioridad": 3
+  },
+  {
+    "id": "R15",
+    "condiciones": [
+      "discrepancia_modelos"
+    ],
+    "conclusion": "solicitar_revision_manual",
+    "prioridad": 4
+  },
+  {
+    "id": "R16",
+    "condiciones": [
+      "alerta_aislada"
+    ],
+    "conclusion": "recomendar_seguimiento",
+    "prioridad": 2
+  },
+  {
+    "id": "R17",
+    "condiciones": [
+      "informacion_incompleta"
+    ],
+    "conclusion": "solicitar_datos_completos",
+    "prioridad": 6
+  }
+]
